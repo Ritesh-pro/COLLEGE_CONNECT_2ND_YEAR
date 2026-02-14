@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>College Connect</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .banner {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 4px 10px rgba(81, 232, 224, 0.1);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .intro {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .feature {
+      width: 200px;
+      padding: 10px;
+      border: 1px solid #0e65f2;
+      border-radius: 10px;
+      background-color: #b7e2ed;
+    }
+
+    .round {
+      border-radius: 50%;
+    }
+
+    footer {
+      background-color: #043444;
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <section id="landing" class="page-section active" style="display: block;">
+    <div class="container intro">
+      <h2>Welcome to College Connect</h2>
+      <p>Select your role to continue:</p>
+      <div style="display: flex; justify-content: center; gap: 30px; margin-top: 30px;">
+        <button onclick="enterSite('student')" style="padding: 20px 40px; font-size: 1.2rem;">Student</button>
+        <button onclick="enterSite('teacher')" style="padding: 20px 40px; font-size: 1.2rem;">Teacher</button>
+        <button onclick="enterSite('alumni')" style="padding: 20px 40px; font-size: 1.2rem;">Alumni</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner -->
+  <header class="banner" style="display: none;">
+    <img src="picture/banner.jpg" alt="College Connect Banner" class="banner-img">
+  </header>
+
+  <!-- Navigation -->
+  <header style="display: none;">
+    <div class="container header-content">
+      <h1>College Connect</h1>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#" onclick="showSection('home')">Home</a></li>
+          <li><a href="#" onclick="showSection('login')">Login</a></li>
+          <li><a href="#" onclick="showSection('register')">Register</a></li>
+          <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home -->
+  <section id="home" class="page-section active">
+    <div class="container intro">
+      <img src="" alt="College Connect Logo" style="width:150px; margin-bottom: 1rem;">
+      <h2>Welcome to College Connect</h2>
+      <p><em>"let's be connectED"</em></p>
+      <p>Connect with students and faculty, share files, join course groups, and stay updated!</p>
+    </div>
+
+    <div class="features container" style="margin-top: 30px;">
+      <div class="feature"><h3>User Profiles</h3><p>Create and manage your profile.</p></div>
+      <div class="feature"><h3>Chat / Messaging</h3><p>Talk with classmates and faculty in real-time.</p></div>
+      <div class="feature"><h3>Course Groups</h3><p>Join class-based groups.</p></div>
+      <div class="feature"><h3>File Sharing</h3><p>Securely exchange study materials.</p></div>
+      <div class="feature"><h3>Announcements</h3><p>Never miss an update or deadline.</p></div>
+    </div>
+  </section>
+
+  <!-- Login -->
+  <section id="login" class="page-section container">
+    <h2>Login</h2>
+    <form>
+      <label for="login-email">College ID or Email:</label><br />
+      <input type="text" id="login-email" /><br /><br />
+      <label for="login-password">Password:</label><br />
+      <input type="password" id="login-password" /><br /><br />
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <!-- Register -->
+  <section id="register" class="page-section container">
+    <h2>Register</h2>
+    <form>
+      <label for="reg-name">Full Name:</label><br />
+      <input type="text" id="reg-name" /><br /><br />
+      <label for="reg-id">College ID:</label><br />
+      <input type="text" id="reg-id" /><br /><br />
+      <label for="reg-email">Email:</label><br />
+      <input type="email" id="reg-email" /><br /><br />
+      <label for="reg-password">Password:</label><br />
+      <input type="password" id="reg-password" /><br /><br />
+      <button type="submit">Register</button>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <section id="dashboard" class="page-section container">
+    <h2>Dashboard</h2>
+    <p>Access chats, announcements, courses and file uploads all in one place.</p>
+    <ul>
+      <li>📣 Latest Announcements</li>
+      <li>💬 Messages</li>
+      <li>📁 File Sharing Area</li>
+      <li>👨‍🏫 Course Groups</li>
+    </ul>
+  </section>
+
+  <!-- Footer -->
+  <footer style="display: none;">
+    <div class="container"><p>&copy; 2025 College Connect. All rights reserved.</p></div>
+  </footer>
+
+  <!-- JavaScript for Navigation -->
+  <script>
+    // Show the selected section and hide others
+    function showSection(id) {
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.remove('active');
+        sec.style.display = 'none';
+      });
+      document.getElementById(id).classList.add('active');
+      document.getElementById(id).style.display = 'block';
+    }
+
+    // Show the main site after selecting a role
+    function enterSite(role) {
+      // Hide landing page
+      document.getElementById('landing').style.display = 'none';
+      document.getElementById('landing').classList.remove('active');
+      // Show banner, nav, footer
+      document.querySelectorAll('header, footer').forEach(el => el.style.display = '');
+      // Show home section by default
+      showSection('home');
+      // Optionally, you can store the role if you want to use it later
+      window.selectedRole = role;
+    }
+
+    // On page load, hide all except landing
+    window.onload = function() {
+      // Hide all sections except landing
+      document.querySelectorAll('.page-section').forEach(sec => {
+        if (sec.id !== 'landing') {
+          sec.style.display = 'none';
+          sec.classList.remove('active');
+        }
+      });
+      // Hide banner, nav, footer
+      document.querySelectorAll('header, footer').forEach(el => el.style.display = 'none');
+      // Show landing
+      document.getElementById('landing').style.display = 'block';
+      document.getElementById('landing').classList.add('active');
+    }
+  </script>
+</body>
+</html>
